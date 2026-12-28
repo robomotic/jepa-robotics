@@ -12,7 +12,8 @@ simulation, not the PushT benchmark and not a robot.
 | `notebooks/pmax_vs_jepa_pusht_v3_sweep.ipynb` | v3: 18-configuration sweep |
 | `notebooks/pmax_vs_jepa_pusht_v4_head2head.ipynb` | v4: three finalists |
 | `controls.py` | Reproduces v4, then adds baselines and a target-type × regularizer factorial |
-| `analyze.py`, `plot.py` | Paired per-seed statistics and the figure, from the CSVs |
+| `analyze.py`, `plot.py` | Paired per-seed statistics and `factorial.png`, from the CSVs |
+| `figures.py` | `architecture.png`, `task.png` and `results.png`; `figures.py rollouts` regenerates `example_rollouts.csv` |
 | `baselines.csv`, `repro.csv`, `controls.csv` | One row per arm, seed, checkpoint and noise level |
 
 ```bash
@@ -20,7 +21,7 @@ pip install numpy torch matplotlib
 python controls.py baselines   # no learned model
 python controls.py repro       # v4 protocol, seeds 42-44
 python controls.py controls    # 9 arms x 10 fresh seeds, the long one
-python analyze.py && python plot.py
+python analyze.py && python plot.py && python figures.py
 ```
 
 Set `WORKERS` to limit parallel processes (default 8). CPU is enough. The published CSVs were
