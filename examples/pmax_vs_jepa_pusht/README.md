@@ -3,7 +3,8 @@
 Code and data behind the wiki page
 [PMAX vs JEPA on planar pushing](https://github.com/robomotic/jepa-robotics/wiki/PMAX-vs-JEPA-on-planar-pushing).
 Read that page for definitions, results and limits. In short: this is an 8-number state
-simulation, not the PushT benchmark and not a robot.
+simulation, not the PushT benchmark and not a robot. The exception is
+[`pusht_images/`](pusht_images), a pilot on the PushT benchmark itself.
 
 | File | What it is |
 | --- | --- |
@@ -14,6 +15,8 @@ simulation, not the PushT benchmark and not a robot.
 | `controls.py` | Reproduces v4, then adds baselines and a target-type × regularizer factorial |
 | `analyze.py`, `plot.py` | Paired per-seed statistics and `factorial.png`, from the CSVs |
 | `figures.py` | `architecture.png`, `task.png` and `results.png`; `figures.py rollouts` regenerates `example_rollouts.csv` |
+| `toy_ceiling.py` | How high the planner scores with the true physics, for six planner settings |
+| `pusht_images/` | GPU pilot on `swm/PushT-v1` from images, with its own README |
 | `baselines.csv`, `repro.csv`, `controls.csv` | One row per arm, seed, checkpoint and noise level |
 
 ```bash
