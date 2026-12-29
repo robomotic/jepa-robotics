@@ -1,10 +1,12 @@
 # PMAX-style vs JEPA-style latent dynamics on a planar-pushing proxy
 
-Code and data behind the wiki page
-[PMAX vs JEPA on planar pushing](https://github.com/robomotic/jepa-robotics/wiki/PMAX-vs-JEPA-on-planar-pushing).
-Read that page for definitions, results and limits. In short: this is an 8-number state
-simulation, not the PushT benchmark and not a robot. The exception is
-[`pusht_images/`](pusht_images), a pilot on the PushT benchmark itself.
+An early exploration on an 8-number state simulation, not the PushT benchmark and not a robot.
+
+The experiment behind the wiki page
+[PMAX vs JEPA on planar pushing](https://github.com/robomotic/jepa-robotics/wiki/PMAX-vs-JEPA-on-planar-pushing)
+is in [`pusht_images/`](pusht_images) and runs on the PushT benchmark. The page does not use the results
+of the simulation in this folder. In this simulation the order of the methods depended on the regularizer
+weights and the training time; see `analyze.py`.
 
 | File | What it is |
 | --- | --- |
@@ -16,7 +18,7 @@ simulation, not the PushT benchmark and not a robot. The exception is
 | `analyze.py`, `plot.py` | Paired per-seed statistics and `factorial.png`, from the CSVs |
 | `figures.py` | `architecture.png`, `task.png` and `results.png`; `figures.py rollouts` regenerates `example_rollouts.csv` |
 | `toy_ceiling.py` | How high the planner scores with the true physics, for six planner settings |
-| `pusht_images/` | GPU pilot on `swm/PushT-v1` from images, with its own README |
+| `pusht_images/` | The experiment on the wiki page: `swm/PushT-v1` from images, with its own README |
 | `baselines.csv`, `repro.csv`, `controls.csv` | One row per arm, seed, checkpoint and noise level |
 
 ```bash

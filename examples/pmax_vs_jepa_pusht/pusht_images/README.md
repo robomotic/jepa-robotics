@@ -1,6 +1,6 @@
 # PushT from images: one switch in LeWorldModel
 
-A pilot behind the section "A first test on PushT from images" of
+The code and data behind the wiki page
 [PMAX vs JEPA on planar pushing](https://github.com/robomotic/jepa-robotics/wiki/PMAX-vs-JEPA-on-planar-pushing).
 I train [LeWorldModel](https://github.com/lucas-maes/le-wm) three times and change only the target:
 `grad` (as published), `sg` (stop-gradient) or `ema`. Each model was trained once, with the
@@ -16,6 +16,7 @@ regularizer weight that the authors selected for `grad`, so treat the numbers as
 | `extra_rates.csv` | The first, shorter run and all five evaluation seeds of the published model |
 | `train_logs/` | Loss, spread and effective rank during training |
 | `stats.py` | Success rates and paired intervals, from `success.csv` |
+| `figures.py` | `architecture.png`, `task.png` and `results.png` |
 | `render.py` | Side-by-side video, from the evaluation clips |
 | `block_only.py`, `iou.py` | Block overlap measured on the clips, ignoring the pusher |
 | `environment.txt` | Package versions, and the le-wm commit on the last line |
