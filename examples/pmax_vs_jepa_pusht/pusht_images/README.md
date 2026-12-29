@@ -3,8 +3,12 @@
 The code and data behind the wiki page
 [PMAX vs JEPA on planar pushing](https://github.com/robomotic/jepa-robotics/wiki/PMAX-vs-JEPA-on-planar-pushing).
 I train [LeWorldModel](https://github.com/lucas-maes/le-wm) three times and change only the target:
-`grad` (as published), `sg` (stop-gradient) or `ema`. Each model was trained once, with the
-regularizer weight that the authors selected for `grad`, so treat the numbers as preliminary.
+`grad` (as published), `sg` (stop-gradient) or `ema`. The files in this folder cover one training run
+per model, with the regularizer weight that the authors selected for `grad`, so treat the comparison as
+preliminary.
+
+[`pm/`](pm) holds the second experiment: two more runs of `grad`, and three runs each with predictability
+minimization and with a control.
 
 | File | What it is |
 | --- | --- |
