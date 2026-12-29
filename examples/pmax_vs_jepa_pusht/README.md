@@ -3,7 +3,7 @@
 An early exploration on an 8-number state simulation, not the PushT benchmark and not a robot.
 
 The experiment behind the wiki page
-[PMAX vs JEPA on planar pushing](https://github.com/robomotic/jepa-robotics/wiki/PMAX-vs-JEPA-on-planar-pushing)
+[PMAX and JEPA on PushT](https://github.com/robomotic/jepa-robotics/wiki/PMAX-and-JEPA-on-PushT)
 is in [`pusht_images/`](pusht_images) and runs on the PushT benchmark. The page does not use the results
 of the simulation in this folder. In this simulation the order of the methods depended on the regularizer
 weights and the training time; see `analyze.py`.
