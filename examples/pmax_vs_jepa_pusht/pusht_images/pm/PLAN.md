@@ -36,3 +36,27 @@ seed 0 of pm is also the tuning run. If the best w is at the edge of the grid, I
   Reason: both PM models score no better than random actions. sigb uses the same code and the same sigmoid outputs with SIGReg,
   so it shows whether the sigmoid or the training script is at fault, and not PM.
 - Extra diagnostic (probe on saved PM checkpoints, w = 3 and 10), not used for choosing w.
+
+## Amendment 3, 2026-12-30 01:05 UTC, before any of these runs: three checks of my own setup
+
+PMIN scored at the level of random actions. Before testing other ideas I check three possible faults in my setup.
+Machine: Kaggle, two T4 GPUs (the runs above used an L4 on AWS). Same code, data, package versions, 18,000 steps, training seed 0.
+The frames are stored compressed without loss; the first 100,000 are hashed to compare with the earlier file if needed.
+
+1. Weights between 3 and 10: 4.5 and 6.7 (even steps on a log scale). Nothing else changed.
+2. Separate limits (weight 54.8): the gradient of the prediction loss and the gradient of D are each limited to norm 1,
+   instead of their sum. In the earlier runs D may have used up almost all of the limit.
+3. Sigmoid in 32-bit floats (weight 54.8): in the earlier runs the sigmoid was computed in 16-bit floats (bfloat16),
+   where any input above about 6 gives exactly 1 and so no gradient.
+4. Both 2 and 3 together (weight 54.8).
+5. Base: weight 54.8 with nothing changed, to see whether the new machine repeats the earlier result. It runs last.
+
+Every run logs the share of outputs that are exactly 0 or 1 and the gradient norms of the two losses.
+Scoring: the tuning seeds 100 and 101 (100 episodes) and the probe, as for the weights before. These are single runs and
+exploratory. If a variant clearly learns the task, it still needs three training seeds and the final seeds 42, 1, 2 before I claim anything.
+- Added 01:40 UTC after a 40-step test of the pipeline, before any full run: on the T4 a step takes about 0.8 s (0.14 s on the L4),
+  so the six runs are split over two Kaggle sessions. Session A: 3, then 5, on one GPU and 2, then 4, on the other. Session B: the two weights.
+  The published model scored 96% on evaluation seed 42 on this machine and 92% on the L4, so results are not identical across machines.
+  The check before the runs now asks for 80% or more instead of exactly 92%.
+- Outcome, added 2026-12-30 after the runs: session A reached its time limit during run 4, at step 11,900 of 18,000, so that run has no score.
+  The other five runs finished.

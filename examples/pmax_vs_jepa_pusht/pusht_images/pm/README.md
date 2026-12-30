@@ -13,7 +13,7 @@ collapse in LeWorldModel, instead of SIGReg. The target receives gradient in eve
 Random actions solve 5.3%. Each score covers the same 150 episodes. `sig` with seed 0 is the
 `p_grad_.09_18000_s0` run in the parent folder.
 
-`PLAN.md` is the plan I wrote before the runs, with the two changes I made on the way.
+`PLAN.md` is the plan I wrote before the runs, with every change I made on the way.
 
 | File | What it is |
 | --- | --- |
@@ -24,6 +24,7 @@ Random actions solve 5.3%. Each score covers the same 150 episodes. `sig` with s
 | `train_logs/` | Loss, spread and effective rank during training, including the stopped run with weight 1 |
 | `stats.py`, `figure.py` | Scores and intervals, and `results.png` |
 | `block_only.py` | Block overlap measured on the clips, ignoring the pusher |
+| `kaggle/` | Three checks of my own setup, run later on Kaggle, with their own README |
 | `toy_1992.py`, `run_toy.sh`, `toy_1992.txt` | Check of PMIN on experiment 4.2 of the report |
 
 ```bash

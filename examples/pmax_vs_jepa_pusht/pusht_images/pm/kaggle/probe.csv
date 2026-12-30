@@ -1,0 +1,6 @@
+model,n_test,r2_block_xy,r2_angle,block_err_read,block_err_pred25,block_err_pred25_moved,no_motion_moved,ang_err_pred25,no_motion_ang
+pm_w54.8_fsig/final,1463,0.14,0.054,68.5,71.9,69.6,66.4,36.8,23.8
+pm_w54.8_sep/final,1463,0.282,0.086,62.0,66.3,65.3,66.4,34.4,23.8
+pm_w54.8_base/final,1463,0.152,0.06,67.9,71.1,69.1,66.4,36.0,23.8
+pm_w6.7/final,1463,0.489,0.151,48.1,66.6,64.6,66.4,39.5,23.8
+pm_w4.5/final,1463,0.551,0.156,43.3,60.8,62.0,66.4,39.4,23.8
