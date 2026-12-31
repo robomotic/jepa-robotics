@@ -60,3 +60,21 @@ exploratory. If a variant clearly learns the task, it still needs three training
   The check before the runs now asks for 80% or more instead of exactly 92%.
 - Outcome, added 2026-12-30 after the runs: session A reached its time limit during run 4, at step 11,900 of 18,000, so that run has no score.
   The other five runs finished.
+
+## Amendment 4, 2026-12-30 16:08 UTC, before any run with 16 outputs
+
+Question: does PMIN work better when it has 16 outputs to keep unpredictable from each other instead of 192?
+One pair, training seed 0, 18,000 steps, on Kaggle (two T4 GPUs). Only the number of outputs changes; the width inside the encoder and the
+predictor stays 192, and a linear layer maps the 16 outputs into the predictor.
+
+- pm16: PMIN with weight 4.5. With 192 outputs this weight kept the most information about the block (block position R2 0.55) and did not collapse.
+  I use one weight only, so a failure here does not rule out other weights.
+- sigb16: the control, SIGReg 0.09 before the same sigmoid. This is the fair comparison for PMIN. SIGReg without the sigmoid is not run.
+
+Scoring, fixed now: the probe, evaluation seeds 100 and 101 (to compare with the earlier PMIN weights) and 42, 1, 2 (to compare with the
+192-output control and PMIN runs). Nothing is selected on these scores. One training run each, so exploratory.
+A 40-step pretest of both models runs first and stops the session if any stage fails.
+- 2026-12-31 01:18 UTC: the first attempt stopped in the 40-step pretest, before any training. The predictor uses one size for its latent input and its
+  action input, so the code of the 10 action numbers now also has 16 values instead of 192. This applies to both models. Everything else is unchanged.
+- 2026-12-31 01:25 UTC: the second attempt stopped because the dataset download broke off. The download now resumes. The third attempt ran to the end.
+- Added after the scores were known: the block overlap in the clips (`block_only.py`), to see whether the control moves the block or mainly the pusher.
