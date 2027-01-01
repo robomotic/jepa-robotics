@@ -1,0 +1,3 @@
+model,n_test,r2_block_xy,r2_angle,block_err_read,block_err_pred25,block_err_pred25_moved,no_motion_moved,ang_err_pred25,no_motion_ang
+ae_w1_s0/final,1463,0.796,0.173,33.7,35.1,34.9,66.4,33.9,23.8
+ae_w9_s0/final,1463,0.807,0.126,32.7,39.7,39.0,66.4,34.2,23.8

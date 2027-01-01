@@ -78,3 +78,36 @@ A 40-step pretest of both models runs first and stops the session if any stage f
   action input, so the code of the 10 action numbers now also has 16 values instead of 192. This applies to both models. Everything else is unchanged.
 - 2026-12-31 01:25 UTC: the second attempt stopped because the dataset download broke off. The download now resumes. The third attempt ran to the end.
 - Added after the scores were known: the block overlap in the clips (`block_only.py`), to see whether the control moves the block or mainly the pusher.
+
+## Amendment 5, 2026-12-31 15:08 UTC, before any run with the auto-encoder (issue 1 in the code repository)
+
+Question: does the auto-encoder of the 1992 report (section 2.2, equation 7) work as the term D where PMIN did not?
+
+- Loss for the model: prediction error + w * D. D = mean squared error between the input image and its reconstruction from the 192 outputs,
+  over all four frames, in the normalized colors that the encoder sees. The outputs have no limit. No SIGReg. The target receives gradient.
+- The decoder (one linear layer, then convolutions from 7x7 to 112x112) is trained with the same optimizer settings and used only in training.
+  The limit on the gradient size covers the model and not the decoder.
+- Everything else as in the SIGReg runs: 18,000 steps, batch 128, lr 3e-4, 112 px, same data order. Two T4 GPUs on Kaggle.
+- Weights: 9, which is the report's epsilon = 0.1, and one other. Two trials of 800 steps at w = 1 and 90 decide the other one, without any task
+  score: keep trials that rebuild moving objects at all, then take the one whose two losses pull on the model most equally (`pick.py`).
+- Step 1, this job: training seed 0, evaluation seeds 100 and 101, and the probe. Exploratory.
+- Step 2 only if one weight solves at least 15 of the 100 tuning episodes: that weight with training seeds 0, 1, 2 on evaluation seeds 42, 1, 2,
+  against the three SIGReg runs.
+- Logged to catch shrinking outputs: their standard deviation and the prediction error divided by their variance. Also the reconstruction error on
+  pixels that differ from the median image, and pictures of the reconstructions.
+- Differences from the report: means instead of sums, outputs without a sigmoid, a convolutional decoder, AdamW instead of online gradient descent.
+- The job stops if the 40-step pretest fails, or if the trials show that it can't finish within the GPU time that is left.
+
+### Amendment 5, update 2026-12-31 16:07 UTC, before the full trainings
+
+The first job passed the pretest and both trials and was then stopped by the time check (1.74 s per step). No full training was started.
+- Second weight: 1. Distance from equal pull (absolute log of the ratio of gradient norms): 0.36 at w = 1, 2.67 at w = 90. Both rebuild moving
+  objects (error 0.31 and 0.18 of the error of the median image).
+- The decoder now computes in 32-bit instead of bfloat16, which T4 cards don't support natively: 0.99 instead of 1.64 s per step in a timing test
+  with random images. The method is unchanged. The trials are not repeated.
+- A training ends after 500 steps if it needs more than 1.2 s per step.
+
+### Result of step 1, 2026-12-31 23:38 UTC (Amendment 5)
+
+Tuning seeds 100 / 101, 50 episodes each, training seed 0: w = 1: 20% / 22% (21 of 100); w = 9: 16% / 22% (19 of 100). Both pass the rule of 15.
+The better weight is 1, by 2 episodes. Step 2 not started.

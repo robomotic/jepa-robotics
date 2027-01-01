@@ -26,6 +26,7 @@ Random actions solve 5.3%. Each score covers the same 150 episodes. `sig` with s
 | `block_only.py` | Block overlap measured on the clips, ignoring the pusher |
 | `kaggle/` | Three checks of my own setup, run later on Kaggle, with their own README |
 | `outputs16/` | PMIN and the control with 16 outputs instead of 192, with their own README |
+| `autoencoder/` | First runs with another option for `D` from the report, the auto-encoder, with their own README |
 | `toy_1992.py`, `run_toy.sh`, `toy_1992.txt` | Check of PMIN on experiment 4.2 of the report |
 
 ```bash

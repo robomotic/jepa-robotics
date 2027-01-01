@@ -8,7 +8,7 @@ per model, with the regularizer weight that the authors selected for `grad`, so 
 preliminary.
 
 [`pm/`](pm) holds the second experiment: two more runs of `grad`, and three runs each with predictability
-minimization and with a control.
+minimization and with a control. It also has the first runs with the auto-encoder from the same report.
 
 | File | What it is |
 | --- | --- |
